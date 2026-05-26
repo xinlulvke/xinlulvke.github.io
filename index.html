@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Runzeli | Personal Space</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #38bdf8;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px 20px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 20px auto 10px auto;
+        }
+
+        /* Interactive Tab System Bar */
+        .tabs-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 40px 0 30px 0;
+            border-bottom: 2px solid var(--card-bg);
+            padding-bottom: 15px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .tab-btn.active {
+            color: var(--bg-color);
+            background-color: var(--accent-color);
+        }
+
+        /* Content Panel Layouts */
+        .tab-panel {
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-panel.active {
+            display: block; /* Show active panel */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Layout Grid and Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .card-link {
+            color: #fff;
+            text-decoration: underline;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Simple Resume Frame Box */
+        .resume-section {
+            background-color: var(--card-bg);
+            padding: 35px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .resume-meta {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.2s, opacity 0.2s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 0 40px 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">runzeli.dev</div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <h1>Hi, I'm Runzeli</h1>
+            <p>Welcome to my professional repository space. Explore my academic work, structured lecture materials, active research papers, and technical apps.</p>
+        </section>
+
+        <div class="tabs-container">
+            <button class="tab-btn active" onclick="switchTab('apps')">Web Apps</button>
+            <button class="tab-btn" onclick="switchTab('courses')">Courses</button>
+            <button class="tab-btn" onclick="switchTab('resume')">Resume</button>
+            <button class="tab-btn" onclick="switchTab('papers')">Papers</button>
+            <button class="tab-btn" onclick="switchTab('talks')">Talks</button>
+        </div>
+
+        <div id="apps" class="tab-panel active">
+            <div class="grid">
+                <div class="card">
+                    <h3>Personal Dashboard Hub</h3>
+                    <p>A sleek productivity dashboard featuring an atomic clock, persistent localStorage script-saver, and Open-Meteo weather API tracking.</p>
+                    <a href="https://xinlulvke.github.io/personal-dashboard/" target="_blank" class="card-link">Launch App 🚀</a>
+                </div>
+                <div class="card">
+                    <h3>Pomodoro Focus Timer</h3>
+                    <p>An elegant, state-driven browser tool configured with responsive workflows for custom interval control cycles.</p>
+                    <a href="https://xinlulvke.github.io/pomodoro-timer/" target="_blank" class="card-link">Launch App 🚀</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="courses" class="tab-panel">
+            <div class="grid">
+                <div class="card">
+                    <h3>Course Name 101</h3>
+                    <p>Full collection of course syllabi, introductory problem sets, study guides, and uploaded lab lecture materials.</p>
+                    <a href="#" target="_blank" class="card-link">View Course Folder 📁</a>
+                </div>
+                <div class="card">
+                    <h3>Advanced Seminar 401</h3>
+                    <p>Weekly presentation slide slide decks, curated technical reading packets, and secondary assignment guidelines.</p>
+                    <a href="#" target="_blank" class="card-link">View Materials 📁</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="resume" class="tab-panel">
+            <div class="resume-section">
+                <h3>Curriculum Vitae / Resume</h3>
+                <p class="resume-meta">Last updated: May 2026. Includes complete academic credentials, tech stack experiences, and engineering backgrounds.</p>
+                <a href="https://xinlulvke.github.io/pomodoro-timer/document.pdf" target="_blank" class="btn">Open Resume PDF 📄</a>
+            </div>
+        </div>
+
+        <div id="papers" class="tab-panel">
+            <div class="grid">
+                <div class="card">
+                    <h3>Research Paper Title Alpha</h3>
+                    <p><strong>Abstract:</strong> Brief description summary sentence of your paper methodology, findings, and analytical data models explored.</p>
+                    <a href="#" target="_blank" class="card-link">Read Full Paper (PDF) 📄</a>
+                </div>
+                <div class="card">
+                    <h3>Preprint Project Beta</h3>
+                    <p><strong>Abstract:</strong> Core outline detailing technical system architectures, collaborative engineering processes, and open question reviews.</p>
+                    <a href="#" target="_blank" class="card-link">Read Preprint 📄</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="talks" class="tab-panel">
+            <div class="grid">
+                <div class="card">
+                    <h3>Conference Presentation 2026</h3>
+                    <p>Delivered lecture review slides detailing modular design implementations and responsive client-side data synchronization mechanics.</p>
+                    <a href="#" target="_blank" class="card-link">View Slide Deck 📊</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Runzeli. Hosted via GitHub Pages.</p>
+    </footer>
+
+    <script>
+        function switchTab(panelId) {
+            // 1. Deactivate all tab buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // 2. Hide all content panels
+            const panels = document.querySelectorAll('.tab-panel');
+            panels.forEach(panel => panel.classList.remove('active'));
+
+            // 3. Highlight the clicked button
+            // Looks up button element based on its onClick parameter matching panelId string
+            const clickedBtn = Array.from(buttons).find(btn => btn.getAttribute('onclick').includes(panelId));
+            if (clickedBtn) clickedBtn.classList.add('active');
+
+            // 4. Reveal the target content panel
+            document.getElementById(panelId).classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
